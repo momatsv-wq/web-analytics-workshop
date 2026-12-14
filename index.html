@@ -3,49 +3,61 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Мастер-класс по веб-аналитике · Практикум</title>
+  <title>Языковой практикум · Практикум</title>
   <link rel="stylesheet" href="style.css">
   <script src="site.js" defer></script>
 </head>
 <body data-page="home">
-  <header><nav aria-label="Основное меню"><a href="index.html" class="brand">Практикум<span> / </span>Веб-аналитика</a>
+  <header><nav aria-label="Основное меню"><a href="index.html" class="brand">Языковой<span> / </span>практикум</a>
     <a href="index.html" aria-current="page">Главная</a>
     <a href="schedule.html">Расписание</a>
     <a href="signup.html" data-event="signup_click" data-location="navigation">Запись</a>
   </nav></header>
   <main class="home">
-    <section class="hero">
-      <div>
-        <p class="eyebrow">Практическое занятие · 45 минут</p>
-        <h1>Веб-аналитика<br>на практике</h1>
-        <p class="lead">Проследите путь от первого визита до заявки и разберитесь, на каких шагах сайт теряет посетителей.</p>
-        <div class="actions"><a class="button" href="signup.html" data-event="signup_click" data-location="home_hero">Записаться на занятие</a><a class="text-link" href="schedule.html" data-event="schedule_click" data-location="home_hero">Смотреть программу <span aria-hidden="true">↗</span></a></div>
-      </div>
-      <figure class="report">
-        <figcaption><div><span class="report-label">Учебные данные</span><strong>Воронка записи</strong></div><b>25%</b></figcaption>
-        <div class="bar-row"><span>Просмотрели страницу</span><strong>120</strong><div><i style="--width:100%"></i></div></div>
-        <div class="bar-row"><span>Открыли форму</span><strong>72</strong><div><i style="--width:60%"></i></div></div>
-        <div class="bar-row"><span>Начали заполнение</span><strong>45</strong><div><i style="--width:37.5%"></i></div></div>
-        <div class="bar-row"><span>Подтвердили заявку</span><strong>30</strong><div><i style="--width:25%"></i></div></div>
-        <p>30 из 120 визитов дошли до подтверждения.</p>
-      </figure>
-    </section>
-    <section class="learning">
-      <div class="section-head"><h2>Что разберём</h2><a class="text-link" href="schedule.html" data-event="schedule_click" data-location="home_program">Вся программа <span aria-hidden="true">↗</span></a></div>
-      <div class="cards">
-        <article><span class="duration">10 мин</span><h3>Посещаемость</h3><p>Различим визиты, посетителей и просмотры. Найдём источники переходов.</p></article>
-        <article><span class="duration">15 мин</span><h3>Цели и события</h3><p>Проверим, как фиксируются клики, начало заполнения и отправка формы.</p></article>
-        <article><span class="duration">20 мин</span><h3>Воронка записи</h3><p>Посчитаем переходы между шагами и найдём участок с наибольшим оттоком.</p></article>
-      </div>
-    </section>
-    <section class="faq"><h2>Частые вопросы</h2>
-      <details data-topic="preparation"><summary>Нужен ли опыт работы со счётчиками?</summary><p>Нет, занятие начинается с базовых показателей. Для выполнения упражнения понадобится браузер.</p></details>
-      <details data-topic="cost"><summary>Участие бесплатное?</summary><p>Да, это учебное занятие. В форме записи используются условные данные.</p></details>
-      <details data-topic="materials"><summary>С чего начать?</summary><p>Посмотрите программу или переходите к форме записи. Подтверждение появится сразу после отправки.</p></details>
-    </section>
-    <section class="bottom-cta"><div><h2>Проверьте маршрут записи</h2><p>Заполнение учебной формы занимает меньше минуты.</p></div><a class="button" href="signup.html" data-event="signup_click" data-location="home_bottom">Записаться</a></section>
-  </main>
-  </main>
-<footer><div class="footer-inner">Учебный практикум по веб-аналитике</div></footer>
+<section class="hero">
+  <div>
+    <p class="eyebrow">Английский · Испанский · Немецкий</p>
+    <h1>Иностранные языки</h1>
+    <p class="lead">Выберите курс, попробуйте короткий тест по английскому или разберите фразы для первого разговора.</p>
+    <div class="actions"><a class="button" href="#courses" data-event="courses_open" data-location="home_hero">Выбрать курс</a><a class="text-link" href="#exercise" data-event="exercise_open" data-location="home_hero">Проверить английский</a></div>
+  </div>
+  <img class="hero-photo" src="workspace.jpg" width="1280" height="851" alt="Ноутбук и чашка кофе на рабочем столе">
+</section>
+<section class="learning" id="courses">
+  <div class="section-head"><h2>Курсы</h2><a class="text-link" href="schedule.html" data-event="schedule_click" data-location="home_program">Расписание</a></div>
+  <div class="cards">
+    <article><span class="duration">A1–A2</span><h3>Английский для общения</h3><p>Знакомство, работа и поездки. Разберём частые ситуации и потренируем короткие диалоги.</p><p><a href="signup.html?course=en" data-event="signup_click" data-location="course_en" data-course="en">Записаться на английский</a></p></article>
+    <article><span class="duration">С нуля</span><h3>Испанский в поездках</h3><p>Научимся заказывать еду, спрашивать дорогу и уточнять цены.</p><p><a href="signup.html?course=es" data-event="signup_click" data-location="course_es" data-course="es">Записаться на испанский</a></p></article>
+    <article><span class="duration">A1</span><h3>Немецкий с нуля</h3><p>Первые диалоги: как представиться, купить билет и попросить помощи.</p><p><a href="signup.html?course=de" data-event="signup_click" data-location="course_de" data-course="de">Записаться на немецкий</a></p></article>
+  </div>
+</section>
+<section class="exercise" id="exercise" aria-labelledby="exercise-heading">
+  <div><h2 id="exercise-heading">Проверьте английский</h2><p>Четыре вопроса на лексику и грамматику. После проверки получите пояснение к каждому ответу.</p></div>
+  <form id="exercise-form">
+    <fieldset><legend>1. She ___ coffee every morning.</legend><select name="q1" aria-label="Ответ на вопрос 1" required><option value="">Выберите ответ</option><option>drink</option><option>drinks</option><option>drinking</option></select><p class="quiz-note" id="note-q1" hidden></p></fieldset>
+    <fieldset><legend>2. Как попросить счёт в кафе?</legend><select name="q2" aria-label="Ответ на вопрос 2" required><option value="">Выберите ответ</option><option>Can I have the bill, please?</option><option>Where is the menu?</option><option>How much time?</option></select><p class="quiz-note" id="note-q2" hidden></p></fieldset>
+    <fieldset><legend>3. We ___ to the museum yesterday.</legend><select name="q3" aria-label="Ответ на вопрос 3" required><option value="">Выберите ответ</option><option>go</option><option>goes</option><option>went</option></select><p class="quiz-note" id="note-q3" hidden></p></fieldset>
+    <fieldset><legend>4. There isn't ___ milk left.</legend><select name="q4" aria-label="Ответ на вопрос 4" required><option value="">Выберите ответ</option><option>some</option><option>any</option><option>many</option></select><p class="quiz-note" id="note-q4" hidden></p></fieldset>
+    <button class="button" type="submit">Проверить ответы</button> <button class="quiet-button" type="reset">Начать заново</button>
+    <p id="exercise-feedback" role="status" aria-live="polite"></p>
+  </form>
+</section>
+<section class="exercise" id="phrases" aria-labelledby="phrases-heading">
+  <div><h2 id="phrases-heading">Разговорные карточки</h2><p>Выберите язык, попробуйте перевести фразу и откройте ответ.</p></div>
+  <div class="phrase-card">
+    <label for="phrase-language">Язык</label><select id="phrase-language"><option value="en">Английский</option><option value="es">Испанский</option><option value="de">Немецкий</option></select>
+    <p id="phrase-text" class="phrase-text" aria-live="polite"></p>
+    <p id="phrase-translation" hidden></p>
+    <p id="phrase-position" class="duration"></p>
+    <div class="actions"><button class="button" id="phrase-reveal" type="button" aria-controls="phrase-translation" aria-expanded="false">Показать перевод</button><button class="quiet-button" type="button" id="phrase-next">Следующая фраза</button></div>
+  </div>
+</section>
+<section class="faq"><h2>Частые вопросы</h2>
+  <details data-topic="preparation"><summary>Можно начать с нуля?</summary><p>Да. Выберите испанский или немецкий. Для английского можно сначала пройти мини-тест.</p></details>
+  <details data-topic="test"><summary>Тест определяет уровень?</summary><p>Он помогает проверить несколько базовых тем. Для определения уровня нужен более полный тест.</p></details>
+</section>
+<section class="bottom-cta"><div><h2>Выберите свой курс</h2><p>На странице записи можно выбрать язык и оставить учебную заявку.</p></div><a class="button" href="signup.html" data-event="signup_click" data-location="home_bottom">Записаться</a></section>
+</main>
+<footer><div class="footer-inner">Языковой практикум</div></footer>
 </body>
 </html>
