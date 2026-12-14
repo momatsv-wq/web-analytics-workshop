@@ -23,7 +23,8 @@ function track(name, attributes = {}) {
 }
 
 function show(panel) {
-  for (const id of ["language-picker", "quiz-panel", "result-panel"]) {
+  ui.assessment.hidden = !panel;
+  for (const id of ["quiz-panel", "result-panel"]) {
     ui[id].hidden = id !== panel;
   }
 }
@@ -65,7 +66,7 @@ function startTest(selected) {
 }
 
 function resetTest() {
-  show("language-picker");
+  show();
   ui["picker-title"].focus();
 }
 
@@ -102,7 +103,7 @@ for (const button of document.querySelectorAll("[data-language]")) {
   button.addEventListener("click", () => startTest(button.dataset.language));
 }
 
-ui["start-link"].addEventListener("click", () => track("placement_open"));
+ui["placement-link"].addEventListener("click", () => track("placement_open"));
 ui["quit-test"].addEventListener("click", () => {
   track("placement_restart", { language, position: step + 1 });
   resetTest();

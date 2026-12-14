@@ -5,61 +5,37 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Языковой практикум — тест и подбор курса</title>
   <meta name="description" content="Проверьте английский, испанский или немецкий и подберите курс по результату теста.">
-  <link rel="stylesheet" href="style.css?v=placement2">
+  <link rel="stylesheet" href="style.css?v=placement3">
   <script src="questions.js?v=placement1" defer></script>
-  <script src="site.js?v=placement1" defer></script>
+  <script src="site.js?v=placement3" defer></script>
 </head>
 <body>
   <header>
     <nav aria-label="Основное меню">
       <a href="./" class="brand">Языковой практикум</a>
-      <a href="#placement">Тест</a>
+      <a href="#placement" id="placement-link">Тест</a>
       <a href="#about">О курсах</a>
     </nav>
   </header>
   <main>
     <section class="hero" aria-labelledby="hero-title">
       <div>
-        <p class="eyebrow">Английский · Испанский · Немецкий</p>
-        <h1 id="hero-title">Найдите свой курс иностранного языка</h1>
-        <p class="lead">Пройдите короткий тест и узнайте, с какого курса начать.</p>
-        <a class="button" href="#placement" id="start-link">Выбрать язык</a>
+        <h1 id="hero-title">Проверьте свой уровень языка</h1>
+        <p class="lead">12 вопросов. По результату подберём курс от A1 до B2.</p>
+        <div id="placement" class="language-picker">
+          <h2 id="picker-title" tabindex="-1">Какой язык проверим?</h2>
+          <div class="languages" role="group" aria-labelledby="picker-title">
+            <button type="button" data-language="en" class="language-choice">Английский</button>
+            <button type="button" data-language="es" class="language-choice">Испанский</button>
+            <button type="button" data-language="de" class="language-choice">Немецкий</button>
+          </div>
+        </div>
       </div>
       <img class="hero-photo" src="workspace.jpg" width="1280" height="851" alt="Ноутбук и чашка кофе на рабочем столе">
     </section>
 
-    <section class="test-guide" aria-labelledby="guide-title">
-      <h2 id="guide-title">Как проходит тест</h2>
-      <dl>
-        <div>
-          <dt>Ответьте на вопросы</dt>
-          <dd>Задания идут от простых фраз к коротким текстам. На тест обычно хватает пяти минут.</dd>
-        </div>
-        <div>
-          <dt>Посмотрите рекомендацию</dt>
-          <dd>Ответы помогут выбрать, с какого курса начать. Результат появится сразу после последнего вопроса.</dd>
-        </div>
-        <div>
-          <dt>Решите, хотите ли записаться</dt>
-          <dd>Для теста регистрация не нужна. Форма с именем и email откроется только по кнопке записи.</dd>
-        </div>
-      </dl>
-    </section>
-
-    <section class="assessment" id="placement" aria-labelledby="assessment-title">
-      <div class="section-intro">
-        <h2 id="assessment-title">Тест по языку</h2>
-        <p>12 вопросов по грамматике, лексике и чтению. По результату подберём курс от A1 до B2.</p>
-      </div>
-      <div id="language-picker" class="panel">
-        <h3 id="picker-title" tabindex="-1">Какой язык проверим?</h3>
-        <div class="languages" role="group" aria-labelledby="picker-title">
-          <button type="button" data-language="en" class="language-choice">Английский</button>
-          <button type="button" data-language="es" class="language-choice">Испанский</button>
-          <button type="button" data-language="de" class="language-choice">Немецкий</button>
-        </div>
-      </div>
-
+    <noscript><p>Чтобы пройти тест, включите JavaScript в браузере.</p></noscript>
+    <section class="assessment" id="assessment" aria-label="Тест по языку" hidden>
       <div id="quiz-panel" class="panel" hidden>
         <div class="quiz-top"><span id="quiz-language"></span><span id="quiz-progress"></span></div>
         <progress id="quiz-meter" value="0" max="12" aria-label="Прогресс теста"></progress>
@@ -100,7 +76,6 @@
           <p id="lead-message" role="status" tabindex="-1"></p>
         </div>
       </div>
-      <noscript><p>Чтобы пройти тест, включите JavaScript в браузере.</p></noscript>
     </section>
 
     <section class="about" id="about">
