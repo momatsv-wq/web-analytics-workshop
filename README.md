@@ -6,6 +6,6 @@
 
 Форма сохраняет только последнюю заявку в sessionStorage текущей вкладки. Серверной отправки нет.
 
-События для аналитики: placement_open, placement_start, question_view, question_answered, placement_restart, placement_complete, signup_open, signup_form_started, signup_complete. Для шагов теста передаются язык и номер вопроса, для заявки — язык и рекомендованный уровень. Имя и email в события не входят. Для подключения счётчика задайте обработчик window.workshopAnalytics(detail) до загрузки site.js.
+События для аналитики: goal_selected, placement_open, placement_start, question_view, question_answered, placement_restart, placement_complete, signup_open, signup_form_started, signup_complete. В старте, результате и заявке учитывается выбранное направление, если пользователь его указал. Для шагов теста передаются язык и номер вопроса. Имя и email в события не входят. Для подключения счётчика задайте обработчик window.workshopAnalytics(detail) до загрузки site.js.
 
-Фотография ноутбука и кофе — Lauren Mancke, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Laptop_and_coffee_on_a_desk.jpg), CC0.
+Фотография на первом экране — Shixart1985, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Middle-aged_businesswoman_typing_on_laptop_at_home_office.jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).

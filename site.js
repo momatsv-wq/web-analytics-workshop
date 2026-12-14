@@ -9,12 +9,18 @@ const courseDescriptions = [
   "Развивайте связную речь, переписку и умение обсуждать знакомые темы.",
   "Работайте с более сложными текстами, аргументацией и разговорной практикой.",
 ];
+const goals = {
+  travel: { label: "Поездки", description: "Практика для аэропорта, отеля, кафе и городского транспорта." },
+  work: { label: "Работа", description: "Рабочая переписка, встречи и разговор о профессиональном опыте." },
+  conversation: { label: "Общение", description: "Диалоги о повседневных делах, увлечениях и планах." },
+};
 const draftKey = "language-workshop-application";
 
 let language;
 let step = 0;
 let answers = [];
 let recommendation;
+let goal;
 
 function track(name, attributes = {}) {
   const detail = { name, ...attributes };
@@ -31,7 +37,7 @@ function show(panel) {
 
 function showQuestion() {
   const [prompt, options] = placementQuestions[language][step];
-  ui["quiz-language"].textContent = languageNames[language];
+  updateQuizLanguage();
   ui["quiz-progress"].textContent = `Вопрос ${step + 1} из ${placementQuestions[language].length}`;
   ui["quiz-meter"].value = step + 1;
   ui["question-title"].textContent = `Вопрос ${step + 1}`;
@@ -55,13 +61,19 @@ function showQuestion() {
   track("question_view", { language, position: step + 1 });
 }
 
+function updateQuizLanguage() {
+  ui["quiz-language"].textContent = goal
+    ? `${languageNames[language]} · ${goals[goal].label}`
+    : languageNames[language];
+}
+
 function startTest(selected) {
   language = selected;
   answers = [];
   step = 0;
   recommendation = null;
   show("quiz-panel");
-  track("placement_start", { language });
+  track("placement_start", goal ? { language, goal } : { language });
   showQuestion();
 }
 
@@ -80,16 +92,23 @@ function recommendCourse(correct) {
   return index;
 }
 
-function finishTest() {
-  const index = recommendCourse(answers);
-  recommendation = { language, level: levels[index] };
+function describeCourse(index) {
+  recommendation = { language, level: levels[index], ...(goal ? { goal } : {}) };
   const course = `${languageNames[language]} · ${recommendation.level}`;
+  ui["result-title"].textContent = `Вам подойдёт курс «${course}»`;
+  ui["result-description"].textContent = goal
+    ? `${courseDescriptions[index]} ${goals[goal].description}`
+    : courseDescriptions[index];
+  ui["lead-course"].textContent = goal ? `${course} · ${goals[goal].label}` : course;
+}
+
+function finishTest() {
+  describeCourse(recommendCourse(answers));
   const score = answers.filter(Boolean).length;
   ui["result-score"].textContent = `Верных ответов: ${score} из ${answers.length}`;
-  ui["result-title"].textContent = `Вам подойдёт курс «${course}»`;
-  ui["result-description"].textContent = courseDescriptions[index];
-  ui["lead-course"].textContent = course;
   ui["lead-form"].reset();
+  delete ui["lead-form"].dataset.started;
+  ui["lead-name"].setCustomValidity("");
   ui["lead-form"].hidden = false;
   ui["lead-message"].textContent = "";
   ui["lead-panel"].hidden = true;
@@ -102,8 +121,30 @@ function finishTest() {
 for (const button of document.querySelectorAll("[data-language]")) {
   button.addEventListener("click", () => startTest(button.dataset.language));
 }
+const goalButtons = document.querySelectorAll("[data-goal]");
+for (const button of goalButtons) {
+  button.addEventListener("click", () => {
+    goal = button.dataset.goal;
+    for (const choice of goalButtons) {
+      choice.setAttribute("aria-pressed", String(choice === button));
+    }
+    ui["chosen-goal"].textContent = `Выбрано направление «${goals[goal].label}».`;
+    ui["chosen-goal"].hidden = false;
+    track("goal_selected", { goal });
+    if (!ui["quiz-panel"].hidden) {
+      updateQuizLanguage();
+      ui["question-title"].focus();
+    } else if (!ui["result-panel"].hidden) {
+      describeCourse(levels.indexOf(recommendation.level));
+      ui["result-title"].focus();
+    } else {
+      ui["picker-title"].focus();
+    }
+  });
+}
 
 ui["placement-link"].addEventListener("click", () => track("placement_open"));
+ui["levels-link"].addEventListener("click", () => { ui["course-levels"].open = true; });
 ui["quit-test"].addEventListener("click", () => {
   track("placement_restart", { language, position: step + 1 });
   resetTest();

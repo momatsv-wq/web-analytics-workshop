@@ -5,33 +5,37 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Языковой практикум — тест и подбор курса</title>
   <meta name="description" content="Проверьте английский, испанский или немецкий и подберите курс по результату теста.">
-  <link rel="stylesheet" href="style.css?v=placement3">
+  <link rel="stylesheet" href="style.css?v=school1">
   <script src="questions.js?v=placement1" defer></script>
-  <script src="site.js?v=placement3" defer></script>
+  <script src="site.js?v=school1" defer></script>
 </head>
 <body>
   <header>
     <nav aria-label="Основное меню">
       <a href="./" class="brand">Языковой практикум</a>
-      <a href="#placement" id="placement-link">Тест</a>
-      <a href="#about">О курсах</a>
+      <a href="#directions">Курсы</a>
+      <a href="#about" id="levels-link">Уровни</a>
+      <a href="#placement" id="placement-link" class="nav-test">Пройти тест</a>
     </nav>
   </header>
   <main>
     <section class="hero" aria-labelledby="hero-title">
-      <div>
-        <h1 id="hero-title">Проверьте свой уровень языка</h1>
-        <p class="lead">12 вопросов. По результату подберём курс от A1 до B2.</p>
+      <div class="hero-copy">
+        <p class="eyebrow">Онлайн-курсы иностранных языков</p>
+        <h1 id="hero-title">Языки для жизни и работы</h1>
+        <p class="lead">Проверьте английский, испанский или немецкий. По результату подберём курс от A1 до B2.</p>
         <div id="placement" class="language-picker">
-          <h2 id="picker-title" tabindex="-1">Какой язык проверим?</h2>
+          <h2 id="picker-title" tabindex="-1">Выберите язык для теста</h2>
           <div class="languages" role="group" aria-labelledby="picker-title">
             <button type="button" data-language="en" class="language-choice">Английский</button>
             <button type="button" data-language="es" class="language-choice">Испанский</button>
             <button type="button" data-language="de" class="language-choice">Немецкий</button>
           </div>
+          <p class="placement-meta">12 вопросов</p>
+          <p id="chosen-goal" class="chosen-goal" role="status" hidden></p>
         </div>
       </div>
-      <img class="hero-photo" src="workspace.jpg" width="1280" height="851" alt="Ноутбук и чашка кофе на рабочем столе">
+      <img class="hero-photo" src="lesson.jpg" width="960" height="640" alt="Женщина работает за ноутбуком рядом с раскрытой тетрадью">
     </section>
 
     <noscript><p>Чтобы пройти тест, включите JavaScript в браузере.</p></noscript>
@@ -78,16 +82,39 @@
       </div>
     </section>
 
+    <section class="directions" id="directions" aria-labelledby="directions-title">
+      <h2 id="directions-title">Для чего вам язык?</h2>
+      <div class="direction-list">
+        <article>
+          <h3>Поездки</h3>
+          <p>Разобраться с бронированием, спросить дорогу и решить проблему в отеле.</p>
+          <button type="button" class="direction-action" data-goal="travel" aria-pressed="false">Курс для поездок <span aria-hidden="true">→</span></button>
+        </article>
+        <article>
+          <h3>Работа</h3>
+          <p>Представиться на собеседовании, написать коллеге и обсудить задачу.</p>
+          <button type="button" class="direction-action" data-goal="work" aria-pressed="false">Курс для работы <span aria-hidden="true">→</span></button>
+        </article>
+        <article>
+          <h3>Общение</h3>
+          <p>Поддержать знакомство, рассказать о себе и понять собеседника.</p>
+          <button type="button" class="direction-action" data-goal="conversation" aria-pressed="false">Курс для общения <span aria-hidden="true">→</span></button>
+        </article>
+      </div>
+    </section>
+
     <section class="about" id="about">
-      <h2>Что будет на курсе</h2>
-      <dl>
+      <details class="course-levels" id="course-levels">
+        <summary>Уровни курсов A1–B2</summary>
+        <dl>
         <div><dt>A1 · Начальный</dt><dd>Знакомство, базовые вопросы и простые ситуации в городе.</dd></div>
         <div><dt>A2 · Базовый</dt><dd>Повседневные диалоги, поездки и разговор о планах.</dd></div>
         <div><dt>B1 · Средний</dt><dd>Связный рассказ, переписка и обсуждение знакомых тем.</dd></div>
         <div><dt>B2 · Продвинутый средний</dt><dd>Аргументация, разбор текстов и разговор на сложные темы.</dd></div>
-      </dl>
+        </dl>
+      </details>
     </section>
   </main>
-  <footer><div class="footer-inner">Языковой практикум</div></footer>
+  <footer><div class="footer-inner"><span>Языковой практикум</span><span>Фото: <a href="https://commons.wikimedia.org/wiki/File:Middle-aged_businesswoman_typing_on_laptop_at_home_office.jpg">Shixart1985</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></span></div></footer>
 </body>
 </html>
