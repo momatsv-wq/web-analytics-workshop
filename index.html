@@ -8,21 +8,44 @@
   <script src="site.js" defer></script>
 </head>
 <body data-page="home">
-  <header><nav aria-label="Основное меню">
+  <header><nav aria-label="Основное меню"><a href="index.html" class="brand">Практикум<span> / </span>Веб-аналитика</a>
     <a href="index.html" aria-current="page">Главная</a>
     <a href="schedule.html">Расписание</a>
     <a href="signup.html" data-event="signup_click" data-location="navigation">Запись</a>
   </nav></header>
-  <main><h1>Мастер-класс по веб-аналитике</h1>
-<p class="lead">За одно занятие разберёмся, откуда приходят посетители сайта и как измерить полезные действия.</p>
-<div class="actions"><a class="button" href="signup.html" data-event="signup_click" data-location="home_hero">Записаться</a><a href="schedule.html" data-event="schedule_click" data-location="home_hero">Посмотреть расписание</a></div>
-<section><h2>Что будем делать</h2><ul><li>Сравним визиты, посетителей и просмотры.</li><li>Настроим цель на отправку учебной формы.</li><li>Посмотрим, на каком шаге посетители прерывают запись.</li></ul></section>
-<section><h2>Кому подойдёт</h2><p>Тем, кто только начинает работать с веб-аналитикой. Для практики понадобится браузер.</p></section>
-<section><h2>Частые вопросы</h2>
-<details data-topic="preparation"><summary>Как подготовиться?</summary><p>Откройте расписание и выберите блок, с которого хотите начать.</p></details>
-<details data-topic="cost"><summary>Участие бесплатное?</summary><p>Да, это учебный мастер-класс.</p></details>
-</section>
-<section><h2>Попробуйте записаться</h2><p>Форма занимает меньше минуты.</p><a class="button" href="signup.html" data-event="signup_click" data-location="home_bottom">Записаться</a></section>
+  <main class="home">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Практическое занятие · 45 минут</p>
+        <h1>Веб-аналитика<br>на практике</h1>
+        <p class="lead">Проследите путь от первого визита до заявки и разберитесь, на каких шагах сайт теряет посетителей.</p>
+        <div class="actions"><a class="button" href="signup.html" data-event="signup_click" data-location="home_hero">Записаться на занятие</a><a class="text-link" href="schedule.html" data-event="schedule_click" data-location="home_hero">Смотреть программу <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <figure class="report">
+        <figcaption><div><span class="report-label">Учебные данные</span><strong>Воронка записи</strong></div><b>25%</b></figcaption>
+        <div class="bar-row"><span>Просмотрели страницу</span><strong>120</strong><div><i style="--width:100%"></i></div></div>
+        <div class="bar-row"><span>Открыли форму</span><strong>72</strong><div><i style="--width:60%"></i></div></div>
+        <div class="bar-row"><span>Начали заполнение</span><strong>45</strong><div><i style="--width:37.5%"></i></div></div>
+        <div class="bar-row"><span>Подтвердили заявку</span><strong>30</strong><div><i style="--width:25%"></i></div></div>
+        <p>30 из 120 визитов дошли до подтверждения.</p>
+      </figure>
+    </section>
+    <section class="learning">
+      <div class="section-head"><h2>Что разберём</h2><a class="text-link" href="schedule.html" data-event="schedule_click" data-location="home_program">Вся программа <span aria-hidden="true">↗</span></a></div>
+      <div class="cards">
+        <article><span class="duration">10 мин</span><h3>Посещаемость</h3><p>Различим визиты, посетителей и просмотры. Найдём источники переходов.</p></article>
+        <article><span class="duration">15 мин</span><h3>Цели и события</h3><p>Проверим, как фиксируются клики, начало заполнения и отправка формы.</p></article>
+        <article><span class="duration">20 мин</span><h3>Воронка записи</h3><p>Посчитаем переходы между шагами и найдём участок с наибольшим оттоком.</p></article>
+      </div>
+    </section>
+    <section class="faq"><h2>Частые вопросы</h2>
+      <details data-topic="preparation"><summary>Нужен ли опыт работы со счётчиками?</summary><p>Нет, занятие начинается с базовых показателей. Для выполнения упражнения понадобится браузер.</p></details>
+      <details data-topic="cost"><summary>Участие бесплатное?</summary><p>Да, это учебное занятие. В форме записи используются условные данные.</p></details>
+      <details data-topic="materials"><summary>С чего начать?</summary><p>Посмотрите программу или переходите к форме записи. Подтверждение появится сразу после отправки.</p></details>
+    </section>
+    <section class="bottom-cta"><div><h2>Проверьте маршрут записи</h2><p>Заполнение учебной формы занимает меньше минуты.</p></div><a class="button" href="signup.html" data-event="signup_click" data-location="home_bottom">Записаться</a></section>
   </main>
+  </main>
+<footer><div class="footer-inner">Учебный практикум по веб-аналитике</div></footer>
 </body>
 </html>
