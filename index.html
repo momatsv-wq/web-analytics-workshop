@@ -8,6 +8,29 @@
   <link rel="stylesheet" href="style.css?v=school1">
   <script defer src="https://app.web-metrics.ru/em.js" data-website-id="d4025899-0342-48cf-a5be-532c74950f4f" data-domains="momatsv-wq.github.io"></script>
   <script src="metrika.js?v=115234294" defer></script>
+  <!-- Matomo -->
+<script>
+  var _paq = window._paq = window._paq || [];
+  _paq.push(['trackPageView']);
+  _paq.push(['enableLinkTracking']);
+  (function() {
+    var u="https://momatsv.matomo.cloud/";
+    _paq.push(['setTrackerUrl', u+'matomo.php']);
+    _paq.push(['setSiteId', '1']);
+    var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+    g.async=true; g.src='https://cdn.matomo.cloud/momatsv.matomo.cloud/matomo.js'; s.parentNode.insertBefore(g,s);
+  })();
+</script>
+<script>
+  document.addEventListener("workshop:analytics", function (e) {
+    var d = e.detail || {};
+    if (d.name !== "placement_start" && d.name !== "placement_complete") return;
+    var ev = ["trackEvent", "Placement", d.name, d.language || ""];
+    if (Number.isInteger(d.score)) ev.push(d.score);
+    window._paq = window._paq || [];
+    window._paq.push(ev);
+  });
+</script>
   <script src="questions.js?v=placement1" defer></script>
   <script src="site.js?v=school2" defer></script>
 </head>
