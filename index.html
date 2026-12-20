@@ -6,10 +6,12 @@
   <title>Языковой практикум — тест и подбор курса</title>
   <meta name="description" content="Проверьте английский, испанский или немецкий и подберите курс по результату теста.">
   <link rel="stylesheet" href="style.css?v=school1">
+  <script src="metrika.js?v=115234294" defer></script>
   <script src="questions.js?v=placement1" defer></script>
-  <script src="site.js?v=school1" defer></script>
+  <script src="site.js?v=school2" defer></script>
 </head>
 <body>
+  <noscript><div><img src="https://mc.yandex.ru/watch/115234294" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
   <header>
     <nav aria-label="Основное меню">
       <a href="./" class="brand">Языковой практикум</a>
@@ -43,7 +45,7 @@
       <div id="quiz-panel" class="panel" hidden>
         <div class="quiz-top"><span id="quiz-language"></span><span id="quiz-progress"></span></div>
         <progress id="quiz-meter" value="0" max="12" aria-label="Прогресс теста"></progress>
-        <form id="quiz-form">
+        <form id="quiz-form" class="ym-disable-submit">
           <fieldset>
             <legend id="question-title" tabindex="-1"></legend>
             <p id="question-prompt"></p>
@@ -67,14 +69,14 @@
         </div>
 
         <div id="lead-panel" class="lead-panel" hidden>
-          <form id="lead-form">
+          <form id="lead-form" class="ym-disable-submit ym-hide-content">
             <h4>Заявка на курс</h4>
             <p id="lead-course" class="meta"></p>
             <p class="meta" id="lead-note">Это учебная форма. Заявка сохранится в этой вкладке. Для проверки можно указать условное имя и student@example.com.</p>
             <label for="lead-name">Имя</label>
-            <input id="lead-name" name="name" autocomplete="off" maxlength="60" required>
+            <input id="lead-name" class="ym-disable-keys ym-hide-content" name="name" autocomplete="off" maxlength="60" required>
             <label for="lead-email">Email</label>
-            <input id="lead-email" name="email" type="email" autocomplete="off" maxlength="120" required>
+            <input id="lead-email" class="ym-disable-keys ym-hide-content" name="email" type="email" autocomplete="off" maxlength="120" required>
             <button type="submit" class="button">Сохранить заявку</button>
           </form>
           <p id="lead-message" role="status" tabindex="-1"></p>
@@ -115,6 +117,6 @@
       </details>
     </section>
   </main>
-  <footer><div class="footer-inner"><span>Языковой практикум</span><span>Фото: <a href="https://commons.wikimedia.org/wiki/File:Middle-aged_businesswoman_typing_on_laptop_at_home_office.jpg">Shixart1985</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></span></div></footer>
+  <footer><div class="footer-inner"><span>Языковой практикум</span><span>На сайте работает <a href="https://yandex.ru/support/metrica/ru/general/how-it-works">Яндекс Метрика</a> с Вебвизором</span><span>Фото: <a href="https://commons.wikimedia.org/wiki/File:Middle-aged_businesswoman_typing_on_laptop_at_home_office.jpg">Shixart1985</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></span></div></footer>
 </body>
 </html>

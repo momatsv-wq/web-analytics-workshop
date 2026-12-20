@@ -47,6 +47,7 @@ function showQuestion() {
     label.className = "option";
     const radio = document.createElement("input");
     radio.type = "radio";
+    radio.className = "ym-disable-keys ym-hide-content";
     radio.name = "answer";
     radio.value = String(index);
     radio.required = true;
@@ -173,9 +174,9 @@ ui["open-lead"].addEventListener("click", () => {
 const nameInput = ui["lead-name"];
 nameInput.addEventListener("input", () => nameInput.setCustomValidity(""));
 
-ui["lead-form"].addEventListener("focusin", () => {
-  if (ui["lead-form"].dataset.started !== language + recommendation.level) {
-    ui["lead-form"].dataset.started = language + recommendation.level;
+ui["lead-form"].addEventListener("input", () => {
+  if (!ui["lead-form"].dataset.started) {
+    ui["lead-form"].dataset.started = "true";
     track("signup_form_started", recommendation);
   }
 });
